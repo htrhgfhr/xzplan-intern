@@ -42,7 +42,7 @@ func InitDB(path string) error {
 }
 
 // CreateUser inserts a pre-hashed password into the database
-func CreateUser(username, password string) error {
+func CreateUserDB(username, password string) error {
 	query := `INSERT INTO users (username, password) VALUES (?, ?);`
 	_, err := db.Exec(query, username, password)
 	if err != nil {
@@ -54,7 +54,7 @@ func CreateUser(username, password string) error {
 // GetAllUsers returns a slice of all usernames
 func GetAllUsers() ([]string, error) {
 	query := `SELECT username FROM users;`
-	rows, err := db.Query(query)
+	rows, err := db.Query(query) //cursor and error
 	if err != nil {
 		return nil, fmt.Errorf("failed to query users: %w", err)
 	}
@@ -77,7 +77,7 @@ func GetAllUsers() ([]string, error) {
 }
 
 // UpdateUser updates the password hash for a specific user
-func UpdateUser(username, newPassword string) error {
+func UpdateUserDB(username, newPassword string) error {
 	query := `UPDATE users SET password = ? WHERE username = ?;`
 	result, err := db.Exec(query, newPassword, username)
 	if err != nil {
@@ -106,7 +106,7 @@ func UserExists(username string) (bool, error) {
 }
 
 // DeleteUser removes a user by their username
-func DeleteUser(username string) error {
+func DeleteUserDB(username string) error {
 	query := `DELETE FROM users WHERE username = ?;`
 	result, err := db.Exec(query, username)
 	if err != nil {
@@ -123,7 +123,7 @@ func DeleteUser(username string) error {
 	return nil
 }
 
-// GetUserCount returns total row count (Live Task addition)
+// GetUserCount returns total row count
 func GetUserCount() (int, error) {
 	query := `SELECT COUNT(*) FROM users;`
 	var count int
